@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Gourmet Haven</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/about.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top scrolled" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <span class="brand-icon"><i class="fas fa-utensils"></i></span>
+                <span class="brand-text">Gourmet Haven</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="menu.html">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories.html">Categories</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Browse
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="category.html?cat=main-meals"><i class="fas fa-drumstick-bite"></i> Main Meals</a></li>
+                            <li><a class="dropdown-item" href="category.html?cat=appetizers"><i class="fas fa-bread-slice"></i> Appetizers</a></li>
+                            <li><a class="dropdown-item" href="category.html?cat=salads"><i class="fas fa-leaf"></i> Salads</a></li>
+                            <li><a class="dropdown-item" href="category.html?cat=desserts"><i class="fas fa-ice-cream"></i> Desserts</a></li>
+                            <li><a class="dropdown-item" href="category.html?cat=drinks"><i class="fas fa-glass-martini"></i> Drinks</a></li>
+                            <li><a class="dropdown-item" href="category.html?cat=kids-meals"><i class="fas fa-child"></i> Kids Meals</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="favorites.html"><i class="far fa-heart"></i> Favorites</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                
+                <div class="nav-actions d-flex align-items-center">
+                    <div class="search-box me-3">
+                        <input type="text" class="form-control" placeholder="Search dishes..." id="searchInput">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <a href="favorites.html" class="nav-icon me-3">
+                        <i class="far fa-heart"></i>
+                        <span class="badge" id="wishlistCount">0</span>
+                    </a>
+                    
+                    <a href="cart.html" class="nav-icon me-3">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge" id="cartCount">0</span>
+                    </a>
+                    
+                    <div class="user-dropdown dropdown">
+                        <a href="#" class="nav-icon dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="far fa-user"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li id="loggedOutMenu">
+                                <a class="dropdown-item" href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                            </li>
+                            <li id="loggedOutMenu2">
+                                <a class="dropdown-item" href="register.html"><i class="fas fa-user-plus"></i> Register</a>
+                            </li>
+                            <li id="loggedInMenu" class="d-none">
+                                <a class="dropdown-item" href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                            </li>
+                            <li id="loggedInMenu2" class="d-none">
+                                <a class="dropdown-item" href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header about-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1>About Gourmet Haven</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+                        <li class="breadcrumb-item active">About Us</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="story-section section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="story-images">
+                        <div class="story-image-main">
+                            <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=500&h=600&fit=crop" alt="Our Kitchen">
+                        </div>
+                        <div class="story-image-secondary">
+                            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=300&h=300&fit=crop" alt="Chef Cooking">
+                        </div>
+                        <div class="experience-badge">
+                            <span class="years">15+</span>
+                            <span class="text">Years of<br>Excellence</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="story-content">
+                        <span class="section-subtitle">Our Story</span>
+                        <h2 class="section-title">A Legacy of Culinary Excellence</h2>
+                        <p>Founded in 2009, Gourmet Haven began with a simple mission: to bring extraordinary flavors to every table. What started as a small family restaurant has grown into a beloved culinary destination, serving thousands of satisfied customers every day.</p>
+                        <p>Our journey has been defined by an unwavering commitment to quality, creativity, and customer satisfaction. Every dish that leaves our kitchen tells a story of passion, precision, and the finest ingredients.</p>
+                        
+                        <div class="story-features">
+                            <div class="story-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>100% Organic Ingredients</span>
+                            </div>
+                            <div class="story-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Sustainable Sourcing</span>
+                            </div>
+                            <div class="story-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Halal Certified Kitchen</span>
+                            </div>
+                            <div class="story-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Award-Winning Chefs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="mission-section section-padding bg-light">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Our Mission</h3>
+                        <p>To create unforgettable dining experiences by serving exceptional food made with the freshest ingredients, prepared with passion, and delivered with outstanding service. We believe that great food brings people together and creates lasting memories.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Our Vision</h3>
+                        <p>To become the most trusted and beloved food destination, known for our commitment to quality, innovation, and customer satisfaction. We aim to set new standards in the culinary industry while maintaining our core values of integrity and excellence.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fresh Ingredients Section -->
+    <section class="ingredients-section section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 order-lg-2" data-aos="fade-left">
+                    <div class="ingredients-image">
+                        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&h=500&fit=crop" alt="Fresh Ingredients">
+                    </div>
+                </div>
+                <div class="col-lg-6 order-lg-1" data-aos="fade-right">
+                    <div class="ingredients-content">
+                        <span class="section-subtitle">Quality First</span>
+                        <h2 class="section-title">Fresh Ingredients, Always</h2>
+                        <p>We believe that great food starts with great ingredients. That's why we partner with local farmers and trusted suppliers to source the freshest produce, premium meats, and finest spices.</p>
+                        <p>Every ingredient that enters our kitchen is carefully selected and inspected to ensure it meets our high standards of quality and freshness.</p>
+                        
+                        <div class="ingredients-features">
+                            <div class="ingredient-feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-leaf"></i>
+                                </div>
+                                <div class="feature-text">
+                                    <h5>Farm Fresh</h5>
+                                    <p>Locally sourced vegetables delivered daily</p>
+                                </div>
+                            </div>
+                            <div class="ingredient-feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-drumstick-bite"></i>
+                                </div>
+                                <div class="feature-text">
+                                    <h5>Premium Meats</h5>
+                                    <p>High-quality, ethically raised proteins</p>
+                                </div>
+                            </div>
+                            <div class="ingredient-feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-fish"></i>
+                                </div>
+                                <div class="feature-text">
+                                    <h5>Fresh Seafood</h5>
+                                    <p>Sustainably caught and delivered fresh</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chefs Section -->
+    <section class="chefs-section section-padding bg-light">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="section-subtitle">Meet Our Team</span>
+                <h2 class="section-title">Our Professional Chefs</h2>
+                <p class="section-description">Talented culinary artists dedicated to creating extraordinary dishes</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="chef-card">
+                        <div class="chef-image">
+                            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&h=500&fit=crop" alt="Chef Marco">
+                            <div class="chef-social">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                        <div class="chef-info">
+                            <h4>Chef Marco Rossi</h4>
+                            <span class="chef-role">Executive Chef</span>
+                            <p>With 20 years of experience in Michelin-starred restaurants, Chef Marco brings unparalleled expertise and creativity to our kitchen.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="chef-card">
+                        <div class="chef-image">
+                            <img src="https://images.unsplash.com/photo-1583394293214-28ez7l5c3f0?w=400&h=500&fit=crop" alt="Chef Sarah">
+                            <div class="chef-social">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                        <div class="chef-info">
+                            <h4>Chef Sarah Chen</h4>
+                            <span class="chef-role">Pastry Chef</span>
+                            <p>A master of desserts with a passion for creating sweet masterpieces that delight both the eyes and the palate.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="chef-card">
+                        <div class="chef-image">
+                            <img src="https://images.unsplash.com/photo-1566554273541-37a9ca77b91f?w=400&h=500&fit=crop" alt="Chef Ahmed">
+                            <div class="chef-social">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                        <div class="chef-info">
+                            <h4>Chef Ahmed Hassan</h4>
+                            <span class="chef-role">Sous Chef</span>
+                            <p>Specializing in Mediterranean and Middle Eastern cuisine, Chef Ahmed adds unique flavors and traditions to our menu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dining Experience Section -->
+    <section class="dining-section section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="dining-gallery">
+                        <div class="dining-image main">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=400&fit=crop" alt="Restaurant Interior">
+                        </div>
+                        <div class="dining-images-row">
+                            <div class="dining-image">
+                                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=300&h=200&fit=crop" alt="Dining Area">
+                            </div>
+                            <div class="dining-image">
+                                <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=300&h=200&fit=crop" alt="Food Presentation">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="dining-content">
+                        <span class="section-subtitle">The Experience</span>
+                        <h2 class="section-title">More Than Just a Meal</h2>
+                        <p>At Gourmet Haven, dining is an experience. From the moment you step through our doors or place an order online, we strive to create memorable moments that go beyond just satisfying hunger.</p>
+                        <p>Our elegant yet welcoming atmosphere, attentive service, and exquisite presentation make every visit special. Whether you're celebrating a milestone, enjoying a family dinner, or simply treating yourself, we're here to make it extraordinary.</p>
+                        
+                        <div class="dining-features">
+                            <div class="dining-feature">
+                                <i class="fas fa-wine-glass-alt"></i>
+                                <span>Fine Dining Atmosphere</span>
+                            </div>
+                            <div class="dining-feature">
+                                <i class="fas fa-concierge-bell"></i>
+                                <span>Exceptional Service</span>
+                            </div>
+                            <div class="dining-feature">
+                                <i class="fas fa-music"></i>
+                                <span>Ambient Music</span>
+                            </div>
+                            <div class="dining-feature">
+                                <i class="fas fa-wifi"></i>
+                                <span>Free Wi-Fi</span>
+                            </div>
+                        </div>
+                        
+                        <a href="menu.html" class="btn btn-primary btn-lg mt-4">
+                            Explore Our Menu <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="stat-box">
+                        <i class="fas fa-utensils"></i>
+                        <h3>200+</h3>
+                        <p>Delicious Dishes</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-box">
+                        <i class="fas fa-users"></i>
+                        <h3>50K+</h3>
+                        <p>Happy Customers</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-box">
+                        <i class="fas fa-award"></i>
+                        <h3>25+</h3>
+                        <p>Awards Won</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-box">
+                        <i class="fas fa-star"></i>
+                        <h3>4.9</h3>
+                        <p>Customer Rating</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer will be injected by footer.js -->
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="toastNotification" class="toast" role="alert">
+            <div class="toast-header">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong class="me-auto">Notification</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toastMessage"></div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="../js/data.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/favorites.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/footer.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 50
+        });
+    </script>
+</body>
+</html>

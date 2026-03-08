@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - Gourmet Haven</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/categories.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top scrolled" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <span class="brand-icon"><i class="fas fa-utensils"></i></span>
+                <span class="brand-text">Gourmet Haven</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="menu.html">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="categories.html">Categories</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Browse
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="category.html?cat=main-meals"><i class="fas fa-drumstick-bite"></i> Main Meals</a></li>
+                            <li><a class="dropdown-item" href="category.html?cat=appetizers"><i class="fas fa-bread-slice"></i> Appetizers</a></li>
+                            <li><a class="dropdown-item" href="category.html?cat=salads"><i class="fas fa-leaf"></i> Salads</a></li>
+                            <li><a class="dropdown-item" href="category.html?cat=desserts"><i class="fas fa-ice-cream"></i> Desserts</a></li>
+                            <li><a class="dropdown-item" href="category.html?cat=drinks"><i class="fas fa-glass-martini"></i> Drinks</a></li>
+                            <li><a class="dropdown-item" href="category.html?cat=kids-meals"><i class="fas fa-child"></i> Kids Meals</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="favorites.html"><i class="far fa-heart"></i> Favorites</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                
+                <div class="nav-actions d-flex align-items-center">
+                    <div class="search-box me-3">
+                        <input type="text" class="form-control" placeholder="Search dishes..." id="searchInput">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <a href="favorites.html" class="nav-icon me-3">
+                        <i class="far fa-heart"></i>
+                        <span class="badge" id="wishlistCount">0</span>
+                    </a>
+                    
+                    <a href="cart.html" class="nav-icon me-3">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge" id="cartCount">0</span>
+                    </a>
+                    
+                    <div class="user-dropdown dropdown">
+                        <a href="#" class="nav-icon dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="far fa-user"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li id="loggedOutMenu">
+                                <a class="dropdown-item" href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                            </li>
+                            <li id="loggedOutMenu2">
+                                <a class="dropdown-item" href="register.html"><i class="fas fa-user-plus"></i> Register</a>
+                            </li>
+                            <li id="loggedInMenu" class="d-none">
+                                <a class="dropdown-item" href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                            </li>
+                            <li id="loggedInMenu2" class="d-none">
+                                <a class="dropdown-item" href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1>Our Categories</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+                        <li class="breadcrumb-item active">Categories</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-page-section section-padding">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="section-subtitle">Browse Our Menu</span>
+                <h2 class="section-title">Explore by Category</h2>
+                <p class="section-description">Find your favorite dishes organized by category</p>
+            </div>
+            
+            <div class="row g-4" id="categoriesGrid">
+                <!-- Categories will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Category Section -->
+    <section class="featured-category-section section-padding bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="featured-category-image">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&h=500&fit=crop" alt="Featured Category">
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="featured-category-content">
+                        <span class="section-subtitle">Chef's Special</span>
+                        <h2 class="section-title">Main Meals Collection</h2>
+                        <p>Discover our signature main courses crafted by world-class chefs. From succulent steaks to gourmet burgers, each dish is prepared with the finest ingredients and passion for culinary excellence.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle"></i> Premium quality ingredients</li>
+                            <li><i class="fas fa-check-circle"></i> Chef-crafted recipes</li>
+                            <li><i class="fas fa-check-circle"></i> Perfect for any occasion</li>
+                        </ul>
+                        <a href="category.html?cat=main-meals" class="btn btn-primary btn-lg">
+                            Explore Main Meals <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links Section -->
+    <section class="quick-links-section section-padding">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="section-subtitle">Quick Access</span>
+                <h2 class="section-title">Popular Categories</h2>
+            </div>
+            
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <a href="category.html?cat=desserts" class="quick-link-card">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-ice-cream"></i>
+                        </div>
+                        <h4>Sweet Treats</h4>
+                        <p>Indulge in our delicious desserts and satisfy your sweet tooth.</p>
+                        <span class="link-arrow">View Desserts <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <a href="category.html?cat=drinks" class="quick-link-card">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-glass-martini"></i>
+                        </div>
+                        <h4>Refreshing Drinks</h4>
+                        <p>Quench your thirst with our selection of beverages and cocktails.</p>
+                        <span class="link-arrow">View Drinks <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <a href="category.html?cat=kids-meals" class="quick-link-card">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <h4>Kids Favorites</h4>
+                        <p>Fun and nutritious meals that kids absolutely love.</p>
+                        <span class="link-arrow">View Kids Meals <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer will be injected by footer.js -->
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="toastNotification" class="toast" role="alert">
+            <div class="toast-header">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong class="me-auto">Notification</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toastMessage"></div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="../js/data.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/favorites.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/footer.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/favorites.js"></script>
+    <script src="../js/main.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 50
+        });
+
+        // Render categories
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoriesGrid = document.getElementById('categoriesGrid');
+            if (categoriesGrid) {
+                const mainCategories = categories.filter(cat => 
+                    ['main-meals', 'appetizers', 'salads', 'desserts', 'drinks', 'kids-meals'].includes(cat.id)
+                );
+                
+                categoriesGrid.innerHTML = mainCategories.map((category, index) => `
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="${index * 100}">
+                        <a href="category.html?cat=${category.id}" class="category-page-card">
+                            <div class="category-card-image">
+                                <img src="${category.image}" alt="${category.name}" loading="lazy">
+                                <div class="category-card-overlay">
+                                    <div class="category-icon">
+                                        <i class="fas ${category.icon}"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="category-card-content">
+                                <h3>${category.name}</h3>
+                                <p>${category.description}</p>
+                                <div class="category-meta">
+                                    <span class="item-count"><i class="fas fa-utensils"></i> ${category.itemCount} items</span>
+                                    <span class="explore-btn">Explore <i class="fas fa-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                `).join('');
+            }
+        });
+    </script>
+</body>
+</html>

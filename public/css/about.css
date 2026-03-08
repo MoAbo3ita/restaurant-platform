@@ -1,0 +1,506 @@
+/* ========================================
+   GOURMET HAVEN - ABOUT PAGE STYLES
+   ======================================== */
+
+/* Page Header */
+.page-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #2d2d2d 100%);
+    padding: 150px 0 80px;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&h=400&fit=crop') center/cover;
+    opacity: 0.2;
+}
+
+.page-header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.page-header h1 {
+    color: white;
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+
+.breadcrumb {
+    justify-content: center;
+    background: none;
+    padding: 0;
+    margin: 0;
+}
+
+.breadcrumb-item a {
+    color: rgba(255,255,255,0.7);
+}
+
+.breadcrumb-item a:hover {
+    color: var(--secondary-color);
+}
+
+.breadcrumb-item.active {
+    color: var(--secondary-color);
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    color: rgba(255,255,255,0.5);
+}
+
+/* Story Section */
+.story-section {
+    background: var(--bg-cream);
+}
+
+.story-images {
+    position: relative;
+}
+
+.story-image-main {
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+}
+
+.story-image-main img {
+    width: 100%;
+    height: auto;
+}
+
+.story-image-secondary {
+    position: absolute;
+    bottom: -50px;
+    right: -30px;
+    width: 250px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 8px solid white;
+}
+
+.story-image-secondary img {
+    width: 100%;
+    height: auto;
+}
+
+.experience-badge {
+    position: absolute;
+    bottom: 30px;
+    left: -30px;
+    background: var(--secondary-color);
+    color: white;
+    padding: 25px 30px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.experience-badge .years {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.experience-badge .text {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.story-content {
+    padding-left: 40px;
+}
+
+.story-content p {
+    color: var(--text-light);
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.story-features {
+    margin: 30px 0;
+}
+
+.story-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.story-feature i {
+    color: var(--secondary-color);
+    font-size: 1.2rem;
+}
+
+.story-feature span {
+    font-weight: 500;
+}
+
+/* Mission Section */
+.mission-section {
+    background: var(--bg-light);
+}
+
+.mission-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    height: 100%;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-normal);
+}
+
+.mission-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.mission-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+    color: white;
+}
+
+.mission-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.mission-card p {
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+/* Ingredients Section */
+.ingredients-section {
+    background: white;
+}
+
+.ingredients-image {
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+}
+
+.ingredients-image img {
+    width: 100%;
+    height: auto;
+}
+
+.ingredients-content {
+    padding-right: 40px;
+}
+
+.ingredients-content p {
+    color: var(--text-light);
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.ingredients-features {
+    margin-top: 30px;
+}
+
+.ingredient-feature {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.ingredient-feature .feature-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--bg-light);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    flex-shrink: 0;
+}
+
+.ingredient-feature .feature-text h5 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.ingredient-feature .feature-text p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+/* Chefs Section */
+.chefs-section {
+    background: var(--bg-light);
+}
+
+.chef-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-normal);
+}
+
+.chef-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.chef-image {
+    position: relative;
+    height: 350px;
+    overflow: hidden;
+}
+
+.chef-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-slow);
+}
+
+.chef-card:hover .chef-image img {
+    transform: scale(1.05);
+}
+
+.chef-social {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    opacity: 0;
+    transition: var(--transition-normal);
+}
+
+.chef-card:hover .chef-social {
+    opacity: 1;
+}
+
+.chef-social a {
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    transition: var(--transition-fast);
+}
+
+.chef-social a:hover {
+    background: var(--secondary-color);
+    color: white;
+}
+
+.chef-info {
+    padding: 25px;
+    text-align: center;
+}
+
+.chef-info h4 {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+.chef-role {
+    display: block;
+    color: var(--secondary-color);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.chef-info p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* Dining Section */
+.dining-section {
+    background: var(--bg-cream);
+}
+
+.dining-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.dining-image {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.dining-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dining-image.main {
+    height: 300px;
+}
+
+.dining-images-row {
+    display: flex;
+    gap: 20px;
+}
+
+.dining-images-row .dining-image {
+    flex: 1;
+    height: 180px;
+}
+
+.dining-content {
+    padding-left: 40px;
+}
+
+.dining-content p {
+    color: var(--text-light);
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.dining-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.dining-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dining-feature i {
+    width: 45px;
+    height: 45px;
+    background: var(--bg-light);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+}
+
+.dining-feature span {
+    font-weight: 500;
+}
+
+/* Stats Section */
+.stats-section {
+    background: var(--primary-color);
+    padding: 80px 0;
+}
+
+.stat-box {
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.stat-box i {
+    font-size: 3rem;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+}
+
+.stat-box h3 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.stat-box p {
+    color: rgba(255,255,255,0.7);
+    font-size: 1.1rem;
+    margin-bottom: 0;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .page-header h1 {
+        font-size: 2.8rem;
+    }
+    
+    .story-content,
+    .ingredients-content,
+    .dining-content {
+        padding-left: 0;
+        padding-right: 0;
+        margin-top: 50px;
+    }
+    
+    .story-image-secondary {
+        display: none;
+    }
+    
+    .experience-badge {
+        left: 20px;
+        bottom: 20px;
+        padding: 15px 20px;
+    }
+    
+    .experience-badge .years {
+        font-size: 2rem;
+    }
+    
+    .dining-features {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+    .page-header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .mission-card {
+        padding: 30px;
+    }
+    
+    .chef-image {
+        height: 280px;
+    }
+    
+    .dining-images-row {
+        flex-direction: column;
+    }
+    
+    .stat-box h3 {
+        font-size: 2.2rem;
+    }
+}

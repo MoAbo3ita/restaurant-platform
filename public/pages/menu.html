@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Gourmet Haven</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/menu.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top scrolled" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <span class="brand-icon"><i class="fas fa-utensils"></i></span>
+                <span class="brand-text">Gourmet Haven</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="menu.html">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories.html">Categories</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Browse
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="category.html?cat=main-meals"><i class="fas fa-drumstick-bite"></i> Main Meals</a></li>
+                            <li><a class="dropdown-item" href="category.html?cat=appetizers"><i class="fas fa-bread-slice"></i> Appetizers</a></li>
+                            <li><a class="dropdown-item" href="category.html?cat=salads"><i class="fas fa-leaf"></i> Salads</a></li>
+                            <li><a class="dropdown-item" href="category.html?cat=desserts"><i class="fas fa-ice-cream"></i> Desserts</a></li>
+                            <li><a class="dropdown-item" href="category.html?cat=drinks"><i class="fas fa-glass-martini"></i> Drinks</a></li>
+                            <li><a class="dropdown-item" href="category.html?cat=kids-meals"><i class="fas fa-child"></i> Kids Meals</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="favorites.html"><i class="far fa-heart"></i> Favorites</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                
+                <div class="nav-actions d-flex align-items-center">
+                    <div class="search-box me-3">
+                        <input type="text" class="form-control" placeholder="Search dishes..." id="searchInput">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <a href="favorites.html" class="nav-icon me-3">
+                        <i class="far fa-heart"></i>
+                        <span class="badge" id="wishlistCount">0</span>
+                    </a>
+                    
+                    <a href="cart.html" class="nav-icon me-3">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge" id="cartCount">0</span>
+                    </a>
+                    
+                    <div class="user-dropdown dropdown">
+                        <a href="#" class="nav-icon dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="far fa-user"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li id="loggedOutMenu">
+                                <a class="dropdown-item" href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                            </li>
+                            <li id="loggedOutMenu2">
+                                <a class="dropdown-item" href="register.html"><i class="fas fa-user-plus"></i> Register</a>
+                            </li>
+                            <li id="loggedInMenu" class="d-none">
+                                <a class="dropdown-item" href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                            </li>
+                            <li id="loggedInMenu2" class="d-none">
+                                <a class="dropdown-item" href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1>Our Menu</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+                        <li class="breadcrumb-item active">Menu</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section section-padding">
+        <div class="container">
+            <div class="row">
+                <!-- Sidebar Filters -->
+                <div class="col-lg-3">
+                    <div class="filters-sidebar">
+                        <div class="filter-widget">
+                            <h4>Search</h4>
+                            <div class="search-filter">
+                                <input type="text" class="form-control" id="menuSearch" placeholder="Search dishes...">
+                                <button class="btn"><i class="fas fa-search"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="filter-widget">
+                            <h4>Categories</h4>
+                            <div class="filter-options" id="categoryFilters">
+                                <!-- Categories loaded dynamically -->
+                            </div>
+                        </div>
+
+                        <div class="filter-widget">
+                            <h4>Price Range</h4>
+                            <div class="price-range">
+                                <input type="range" class="form-range" id="priceRange" min="0" max="100" value="100">
+                                <div class="price-labels">
+                                    <span>$0</span>
+                                    <span id="priceValue">$100</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="filter-widget">
+                            <h4>Spicy Level</h4>
+                            <div class="filter-options">
+                                <label class="filter-option">
+                                    <input type="checkbox" name="spicy" value="0" checked>
+                                    <span class="checkmark"></span>
+                                    <span>Not Spicy</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="spicy" value="1">
+                                    <span class="checkmark"></span>
+                                    <span>Mild <i class="fas fa-pepper-hot text-warning"></i></span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="spicy" value="2">
+                                    <span class="checkmark"></span>
+                                    <span>Medium <i class="fas fa-pepper-hot text-warning"></i><i class="fas fa-pepper-hot text-warning"></i></span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="spicy" value="3">
+                                    <span class="checkmark"></span>
+                                    <span>Hot <i class="fas fa-pepper-hot text-danger"></i><i class="fas fa-pepper-hot text-danger"></i><i class="fas fa-pepper-hot text-danger"></i></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="filter-widget">
+                            <h4>Dietary</h4>
+                            <div class="filter-options">
+                                <label class="filter-option">
+                                    <input type="checkbox" name="dietary" value="vegetarian">
+                                    <span class="checkmark"></span>
+                                    <span><i class="fas fa-leaf text-success me-2"></i>Vegetarian</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="dietary" value="vegan">
+                                    <span class="checkmark"></span>
+                                    <span><i class="fas fa-seedling text-success me-2"></i>Vegan</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="dietary" value="gluten-free">
+                                    <span class="checkmark"></span>
+                                    <span><i class="fas fa-bread-slice text-warning me-2"></i>Gluten Free</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-outline-primary w-100" id="clearFilters">
+                            <i class="fas fa-times"></i> Clear Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menu Content -->
+                <div class="col-lg-9">
+                    <!-- Toolbar -->
+                    <div class="menu-toolbar">
+                        <div class="results-info">
+                            Showing <span id="showingCount">0</span> of <span id="totalCount">0</span> dishes
+                        </div>
+                        <div class="sort-options">
+                            <label>Sort by:</label>
+                            <select class="form-select" id="sortSelect">
+                                <option value="popular">Most Popular</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="rating">Highest Rated</option>
+                                <option value="newest">Newest</option>
+                            </select>
+                        </div>
+                        <div class="view-toggle">
+                            <button class="btn active" data-view="grid"><i class="fas fa-th"></i></button>
+                            <button class="btn" data-view="list"><i class="fas fa-list"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Dishes Grid -->
+                    <div class="row g-4" id="dishesGrid">
+                        <!-- Dishes loaded dynamically -->
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav class="pagination-nav" id="pagination">
+                        <!-- Pagination loaded dynamically -->
+                    </nav>
+
+                    <!-- No Results -->
+                    <div class="no-results d-none" id="noResults">
+                        <i class="fas fa-search"></i>
+                        <h3>No dishes found</h3>
+                        <p>Try adjusting your filters or search query</p>
+                        <button class="btn btn-primary" id="resetFilters">Reset Filters</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers Section -->
+    <section class="offers-section section-padding" id="offers">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="section-subtitle">Limited Time</span>
+                <h2 class="section-title">Special Offers</h2>
+                <p class="section-description">Don't miss out on these amazing deals</p>
+            </div>
+            
+            <div class="row g-4" id="specialOffers">
+                <!-- Offers loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer will be injected by footer.js -->
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="toastNotification" class="toast" role="alert">
+            <div class="toast-header">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong class="me-auto">Notification</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toastMessage"></div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="../js/data.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/favorites.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/menu.js"></script>
+    <script src="../js/footer.js"></script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+/* ========================================
+   GOURMET HAVEN - CONTACT PAGE STYLES
+   ======================================== */
+
+/* Page Header */
+.page-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #2d2d2d 100%);
+    padding: 150px 0 80px;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1920&h=400&fit=crop') center/cover;
+    opacity: 0.2;
+}
+
+.page-header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.page-header h1 {
+    color: white;
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+}
+
+.page-header > .container > p {
+    color: rgba(255,255,255,0.8);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.breadcrumb {
+    justify-content: center;
+    background: none;
+    padding: 0;
+    margin: 0;
+}
+
+.breadcrumb-item a {
+    color: rgba(255,255,255,0.7);
+}
+
+.breadcrumb-item a:hover {
+    color: var(--secondary-color);
+}
+
+.breadcrumb-item.active {
+    color: var(--secondary-color);
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    color: rgba(255,255,255,0.5);
+}
+
+/* Contact Info Section */
+.contact-info-section {
+    padding: 60px 0;
+    background: var(--bg-cream);
+    margin-top: -50px;
+    position: relative;
+    z-index: 10;
+}
+
+.contact-info-card {
+    background: white;
+    border-radius: 20px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-normal);
+    height: 100%;
+}
+
+.contact-info-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.info-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.8rem;
+    color: white;
+}
+
+.contact-info-card h4 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.contact-info-card p {
+    color: var(--text-light);
+    margin-bottom: 0;
+    line-height: 1.8;
+}
+
+/* Contact Section */
+.contact-section {
+    background: white;
+}
+
+.contact-form-wrapper {
+    padding-right: 20px;
+}
+
+.contact-form-wrapper .section-description {
+    margin-bottom: 30px;
+}
+
+.contact-form .form-group {
+    margin-bottom: 25px;
+}
+
+.contact-form label {
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--primary-color);
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    z-index: 10;
+}
+
+.textarea-wrapper i {
+    top: 20px;
+    transform: none;
+}
+
+.input-wrapper .form-control {
+    padding: 14px 15px 14px 45px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: var(--transition-fast);
+}
+
+.input-wrapper .form-control:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(201, 169, 98, 0.1);
+}
+
+.textarea-wrapper .form-control {
+    padding-top: 14px;
+    resize: none;
+}
+
+.contact-form .btn {
+    padding: 15px 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Map & Social */
+.map-social-wrapper {
+    padding-left: 20px;
+}
+
+.map-container {
+    margin-bottom: 30px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.map-container iframe {
+    display: block;
+}
+
+.social-connect {
+    background: var(--bg-light);
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.social-connect h4 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.social-connect > p {
+    color: var(--text-light);
+    margin-bottom: 25px;
+}
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 15px;
+    text-decoration: none;
+    transition: var(--transition-normal);
+    border: 2px solid transparent;
+}
+
+.social-link:hover {
+    transform: translateX(5px);
+    border-color: var(--secondary-color);
+}
+
+.social-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.social-link.whatsapp .social-icon {
+    background: #25D366;
+}
+
+.social-link.facebook .social-icon {
+    background: #4267B2;
+}
+
+.social-link.instagram .social-icon {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.social-info {
+    flex: 1;
+}
+
+.social-name {
+    display: block;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.social-handle {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.social-link > .fa-external-link-alt {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.social-link:hover > .fa-external-link-alt {
+    color: var(--secondary-color);
+}
+
+/* FAQ Section */
+.faq-section {
+    background: var(--bg-light);
+}
+
+.accordion-item {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.accordion-button {
+    padding: 20px 25px;
+    font-weight: 600;
+    color: var(--primary-color);
+    background: white;
+    border: none;
+    box-shadow: none;
+}
+
+.accordion-button:not(.collapsed) {
+    background: white;
+    color: var(--secondary-color);
+    box-shadow: none;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+    border-color: transparent;
+}
+
+.accordion-button i {
+    color: var(--secondary-color);
+}
+
+.accordion-body {
+    padding: 0 25px 20px 65px;
+    color: var(--text-light);
+    line-height: 1.7;
+}
+
+.accordion-button::after {
+    background-size: 1.2rem;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .page-header h1 {
+        font-size: 2.8rem;
+    }
+    
+    .contact-form-wrapper {
+        padding-right: 0;
+        margin-bottom: 40px;
+    }
+    
+    .map-social-wrapper {
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .page-header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .contact-info-section {
+        margin-top: -30px;
+        padding: 40px 0;
+    }
+    
+    .contact-info-card {
+        padding: 25px 20px;
+    }
+    
+    .social-connect {
+        padding: 20px;
+    }
+    
+    .accordion-button {
+        padding: 15px 20px;
+        font-size: 0.95rem;
+    }
+    
+    .accordion-body {
+        padding: 0 20px 15px 55px;
+    }
+}
